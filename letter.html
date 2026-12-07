@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Isang sulat para sa’yo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="petals" aria-hidden="true"></div>
+<main class="scene" id="scene">
+  <p class="hint">Open it up babiiiiii mwaaaaa</p>
+  <button class="envelope" id="env" aria-expanded="false" aria-label="Buksan ang sulat">
+    <div class="back"></div>
+    <div class="letter">
+      <p>sorry sa lahat, I hope mapatawad mo ako balak ko sanang mag bigay ng gift for your pinning and ipapabigay ko na lang sana kay emelson, and na isip ko gusto ko ako nalang magbibigay, I love you so muchh wag kana magalit sakin</p>
+      <div class="heartwrap"><span class="heart" aria-hidden="true"></span></div>
+    </div>
+    <div class="pocket"></div>
+    <div class="flap"></div>
+    <div class="seal" aria-hidden="true">&#10084;</div>
+  </button>
+</main>
+<script>
+(function(){
+  var scene=document.getElementById('scene'),env=document.getElementById('env');
+  env.addEventListener('click',function(){
+    var open=scene.classList.toggle('opened');
+    var letter=env.querySelector('.letter');
+    if(open){
+      // reserve room above the envelope so the whole letter is visible and scrollable
+      var need=Math.max(0,letter.scrollHeight-158+24);
+      env.style.marginTop=need+'px';
+      setTimeout(function(){letter.scrollIntoView({behavior:'smooth',block:'center'});},1000);
+    }else{env.style.marginTop='0px';}
+    env.setAttribute('aria-expanded',open);
+    env.setAttribute('aria-label',open?'Isara ang sulat':'Buksan ang sulat');
+  });
+  var box=document.querySelector('.petals');
+  for(var i=0;i<14;i++){
+    var p=document.createElement('i');
+    p.style.left=Math.random()*100+'%';
+    p.style.animationDuration=(9+Math.random()*9)+'s';
+    p.style.animationDelay=(-Math.random()*12)+'s';
+    p.style.transform='scale('+(0.7+Math.random()*0.8)+')';
+    box.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>
